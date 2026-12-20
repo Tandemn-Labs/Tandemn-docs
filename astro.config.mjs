@@ -4,6 +4,14 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
+	redirects: {
+		'/architecture/tandemn-system/overview': '/architecture/overall-architecture/',
+		'/architecture/tandemn-system/control-plane': '/architecture/tandemn-control-plane/control-plane/',
+		'/architecture/tandemn-system/resource-map': '/architecture/tandemn-control-plane/resource-map/',
+		'/architecture/tandemn-system/plan-delivery': '/architecture/tandemn-control-plane/plan-delivery/',
+		'/architecture/tandemn-system/cluster-operator': '/architecture/tandemn-cluster-operator/',
+		'/reference/job': '/reference/job-intent/',
+	},
 	integrations: [
 		starlight({
 			title: 'Tandemn',
@@ -11,6 +19,9 @@ export default defineConfig({
 			favicon: '/favicon.svg',
 			sidebar: [
 				{ label: 'Overview', slug: 'index' },
+				{ label: 'Pre-requisites', link: '/prerequisites/' },
+				{ label: 'Quickstart', link: '/quickstart/' },
+				{ label: 'Scope and Ownership', link: '/scope-and-ownership/' },
 				{
 					label: 'Developer Guide',
 					badge: 'Coming soon',
@@ -19,14 +30,24 @@ export default defineConfig({
 				{
 					label: 'Architecture',
 					items: [
+						{ label: 'Overall Architecture', link: '/architecture/overall-architecture/' },
 						{
-							label: 'Tandemn System',
-							items: [{ autogenerate: { directory: 'architecture/tandemn-system' } }],
+							label: 'Tandemn Control Plane',
+							items: [
+								{ label: 'Control Plane', link: '/architecture/tandemn-control-plane/control-plane/' },
+								{
+									label: 'Tandemn Planner (Koi)',
+									items: [{ autogenerate: { directory: 'architecture/koi' } }],
+								},
+								{ label: 'Resource Map Service', link: '/architecture/tandemn-control-plane/resource-map/' },
+								{ label: 'PostgreSQL Database', link: '/architecture/tandemn-control-plane/postgres/' },
+								{ label: 'Federation Layer', link: '/architecture/tandemn-control-plane/federation/' },
+								{ label: 'Plan Delivery', link: '/architecture/tandemn-control-plane/plan-delivery/' },
+							],
 						},
-						{
-							label: 'Tandemn Planner (Koi)',
-							items: [{ autogenerate: { directory: 'architecture/koi' } }],
-						},
+						{ label: 'Tandemn Cluster Operator', link: '/architecture/tandemn-cluster-operator/' },
+						{ label: 'Global Router', link: '/architecture/global-router/', badge: 'Coming soon' },
+						{ label: 'Batched Inference', link: '/architecture/batched-inference/', badge: 'Coming soon' },
 					],
 				},
 				{

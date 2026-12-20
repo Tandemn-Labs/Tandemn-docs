@@ -1,5 +1,5 @@
 ---
-title: Job
+title: Job Intent
 description: What Koi needs to plan an online or batch workload and how it interprets job status.
 sidebar:
   order: 0
