@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 412" font-family="system-ui,sans-serif" font-size="18" fill="#edf4ff" text-anchor="middle">
+  <title>SlowState · Who reads the updates?</title>
+  <desc>SlowLoop uses feedback from evidence, uncertainty coverage and previous submissions. S4 scores placements, S5 enforces swap limits and later S2 ticks read CUSUM thresholds.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#aec4da"/></marker>
+  </defs>
+  <rect x="8" y="6" width="326" height="76" rx="12" fill="none" stroke="#647d94" stroke-width="1.5"/>
+  <text x="171" y="38" font-size="20" font-weight="700" fill="#edf4ff">Evidence history</text>
+  <text x="171" y="64" font-size="18" font-weight="400" fill="#edf4ff">Regret and outcome means</text>
+  <rect x="366" y="6" width="326" height="76" rx="12" fill="none" stroke="#647d94" stroke-width="1.5"/>
+  <text x="529" y="38" font-size="20" font-weight="700" fill="#edf4ff">Tick feedback</text>
+  <text x="529" y="64" font-size="18" font-weight="400" fill="#edf4ff">Coverage and prior swap rate</text>
+  <path d="M171 82V117" fill="none" stroke="#aec4da" stroke-width="2.3" marker-end="url(#arrow)"/>
+  <path d="M529 82V117" fill="none" stroke="#aec4da" stroke-width="2.3" marker-end="url(#arrow)"/>
+  <rect x="8" y="119" width="684" height="82" rx="12" fill="#25496b" stroke="none" stroke-width="1.5"/>
+  <text x="350" y="154" font-size="20" font-weight="700" fill="white">SlowLoop updates shared SlowState</text>
+  <text x="350" y="180" font-size="18" font-weight="400" fill="white">Planning parameters each tick · CUSUM thresholds on schedule</text>
+  <path d="M115 201V242" fill="none" stroke="#aec4da" stroke-width="2.3" marker-end="url(#arrow)"/>
+  <path d="M350 201V242" fill="none" stroke="#aec4da" stroke-width="2.3" marker-end="url(#arrow)"/>
+  <path d="M585 201V242" fill="none" stroke="#aec4da" stroke-width="2.3" marker-end="url(#arrow)"/>
+  <rect x="8" y="244" width="214" height="78" rx="12" fill="#213f5c" stroke="none" stroke-width="1.5"/>
+  <text x="115" y="277" font-size="20" font-weight="700" fill="#edf4ff">S4 · Planner</text>
+  <text x="115" y="303" font-size="18" font-weight="400" fill="#edf4ff">Score placements</text>
+  <rect x="243" y="244" width="214" height="78" rx="12" fill="#213f5c" stroke="none" stroke-width="1.5"/>
+  <text x="350" y="277" font-size="20" font-weight="700" fill="#edf4ff">S5 · Validator</text>
+  <text x="350" y="303" font-size="18" font-weight="400" fill="#edf4ff">Check swap limit</text>
+  <rect x="478" y="244" width="214" height="78" rx="12" fill="#513b26" stroke="none" stroke-width="1.5"/>
+  <text x="585" y="277" font-size="20" font-weight="700" fill="#edf4ff">S2 · CUSUM</text>
+  <text x="585" y="303" font-size="18" font-weight="400" fill="#edf4ff">Test for drift</text>
+  <text x="115" y="354" font-size="18" font-weight="600" fill="#aec4da">Scoring controls</text>
+  <text x="115" y="379" font-size="18" font-weight="400" fill="#aec4da">and references</text>
+  <text x="350" y="354" font-size="18" font-weight="600" fill="#aec4da">Swap budget</text>
+  <text x="350" y="379" font-size="18" font-weight="400" fill="#aec4da">for this tick</text>
+  <text x="585" y="354" font-size="18" font-weight="600" fill="#aec4da">V and Y thresholds</text>
+  <text x="585" y="379" font-size="18" font-weight="400" fill="#aec4da">for later ticks</text>
+</svg>

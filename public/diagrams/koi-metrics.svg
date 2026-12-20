@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 388" font-family="system-ui,sans-serif" font-size="18" fill="#192e46" text-anchor="middle">
+  <title>Where CUSUM fits in a planning tick</title>
+  <desc>S2 compares predictions and samples from the same rank. It tests internal signals and outcomes separately. S3 learns from the resulting evidence.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526b84"/></marker>
+  </defs>
+  <g stroke="#526b84" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M173 87V100H507V87" marker-end="none"/>
+    <path d="M340 100V121"/>
+    <path d="M340 289V323"/>
+  </g>
+  <g stroke="#9db2c7" stroke-width="1.5" fill="none">
+    <rect x="15" y="6" width="316" height="80" rx="12"/>
+    <rect x="349" y="6" width="316" height="80" rx="12"/>
+  </g>
+  <g font-size="21" font-weight="700">
+    <text x="173" y="38">S0 · Predicted</text>
+    <text x="507" y="38">S1 · Observed</text>
+  </g>
+  <text x="173" y="66">Saved rank predictions</text>
+  <text x="507" y="66">Engine and GPU samples</text>
+  <rect x="15" y="123" width="650" height="166" rx="14" fill="#193753"/>
+  <g fill="white">
+    <text x="340" y="158" font-size="23" font-weight="700">S2 · Test for drift with CUSUM</text>
+    <text x="340" y="186">Compare each usable metric with its prediction.</text>
+  </g>
+  <rect x="31" y="204" width="301" height="70" rx="9" fill="#d9f3eb"/>
+  <rect x="348" y="204" width="301" height="70" rx="9" fill="#e4e5fc"/>
+  <g font-weight="700" font-size="20">
+    <text x="181" y="233" fill="#115c4c">V · Internal signals</text>
+    <text x="499" y="233" fill="#503e87">Y · Outcomes</text>
+  </g>
+  <text x="181" y="258">Mediator residuals</text>
+  <text x="499" y="258">Outcome residuals</text>
+  <text x="340" y="348" font-size="21" font-weight="700">S3 · Learn from the evidence</text>
+  <text x="340" y="376">Update confidence and periodically refresh thresholds.</text>
+</svg>

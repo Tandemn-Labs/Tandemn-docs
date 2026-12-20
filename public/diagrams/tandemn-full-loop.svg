@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 946" font-family="system-ui,sans-serif" font-size="16" fill="#17283f" role="img" aria-labelledby="title desc">
+  <title id="title">Koi’s eight-state planning loop</title>
+  <desc id="desc">Read down from S0 to S7. Koi observes the fleet, learns from prediction errors, proposes and validates a plan, then records the result. S5 can send violations back to S4 once. S7 returns to S0 with learned state and a fresh view of the fleet.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#44617b"/></marker>
+    <marker id="repair" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6550a0"/></marker>
+  </defs>
+  <g fill="none" stroke="#44617b" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M371 210V249"/>
+    <path d="M371 441V480"/>
+    <path d="M371 672V711"/>
+    <path d="M80 859H43Q28 859 28 844V114Q28 99 43 99H78"/>
+    <path d="M662 624H716Q730 624 730 610V574Q730 560 716 560H664" stroke="#6550a0" stroke-dasharray="6 4" marker-end="url(#repair)"/>
+  </g>
+  <g font-weight="600" fill="#44617b">
+    <text x="388" y="236">Rank measurements and predictions</text>
+    <text x="388" y="467">Updated planning parameters</text>
+    <text x="388" y="698">Validated plan or fallback</text>
+    <text transform="translate(54 479) rotate(-90)" text-anchor="middle">Next tick · Keep what Koi learned and refresh the fleet snapshot</text>
+    <text x="696" y="584" text-anchor="middle" fill="#6550a0">Repair</text>
+    <text x="696" y="603" text-anchor="middle" fill="#6550a0">once</text>
+  </g>
+  <g transform="translate(80 20)">
+    <rect width="582" height="190" rx="12" fill="#daeafa"/>
+    <text x="22" y="32" font-size="21" font-weight="700" fill="#235884">Observe the fleet</text>
+    <rect x="12" y="45" width="558" height="133" rx="9" fill="white" fill-opacity=".82"/>
+    <path d="M78 111H548" stroke="#daeafa" stroke-width="2"/>
+    <path d="M45 96V124" stroke="#44617b" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(0 78)">
+      <circle cx="45" r="19" fill="#235884"/>
+      <text x="45" y="6" text-anchor="middle" font-weight="700" fill="white">S0</text>
+      <text x="78" y="-4" font-size="18" font-weight="700">Freeze the snapshot</text>
+      <text x="78" y="18">Read jobs and capacity. Set the observation window.</text>
+    </g>
+    <g transform="translate(0 144)">
+      <circle cx="45" r="19" fill="#235884"/>
+      <text x="45" y="6" text-anchor="middle" font-weight="700" fill="white">S1</text>
+      <text x="78" y="-4" font-size="18" font-weight="700">Collect telemetry</text>
+      <text x="78" y="18">Match engine and GPU samples to each running rank.</text>
+    </g>
+  </g>
+  <g transform="translate(80 251)">
+    <rect width="582" height="190" rx="12" fill="#d9f3eb"/>
+    <text x="22" y="32" font-size="21" font-weight="700" fill="#176554">Learn from the last placement</text>
+    <rect x="12" y="45" width="558" height="133" rx="9" fill="white" fill-opacity=".82"/>
+    <path d="M78 111H548" stroke="#d9f3eb" stroke-width="2"/>
+    <path d="M45 96V124" stroke="#44617b" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(0 78)">
+      <circle cx="45" r="19" fill="#176554"/>
+      <text x="45" y="6" text-anchor="middle" font-weight="700" fill="white">S2</text>
+      <text x="78" y="-4" font-size="18" font-weight="700">Check predictions</text>
+      <text x="78" y="18">Use CUSUM to detect drift and save evidence per rank.</text>
+    </g>
+    <g transform="translate(0 144)">
+      <circle cx="45" r="19" fill="#176554"/>
+      <text x="45" y="6" text-anchor="middle" font-weight="700" fill="white">S3</text>
+      <text x="78" y="-4" font-size="18" font-weight="700">Update the slow state</text>
+      <text x="78" y="18">Adjust confidence, uncertainty and the swap budget.</text>
+    </g>
+  </g>
+  <g transform="translate(80 482)">
+    <rect width="582" height="190" rx="12" fill="#e4e5fc"/>
+    <text x="22" y="32" font-size="21" font-weight="700" fill="#58438f">Plan and validate</text>
+    <rect x="12" y="45" width="558" height="133" rx="9" fill="white" fill-opacity=".82"/>
+    <path d="M78 111H548" stroke="#e4e5fc" stroke-width="2"/>
+    <path d="M45 96V124" stroke="#44617b" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(0 78)">
+      <circle cx="45" r="19" fill="#58438f"/>
+      <text x="45" y="6" text-anchor="middle" font-weight="700" fill="white">S4</text>
+      <text x="78" y="-4" font-size="18" font-weight="700">Propose a fleet plan</text>
+      <text x="78" y="18">Choose which jobs to place, defer, keep or move.</text>
+    </g>
+    <g transform="translate(0 144)">
+      <circle cx="45" r="19" fill="#58438f"/>
+      <text x="45" y="6" text-anchor="middle" font-weight="700" fill="white">S5</text>
+      <text x="78" y="-4" font-size="18" font-weight="700">Check feasibility</text>
+      <text x="78" y="18">Check capacity, job constraints and the swap budget.</text>
+    </g>
+  </g>
+  <g transform="translate(80 713)">
+    <rect width="582" height="190" rx="12" fill="#ffebca"/>
+    <text x="22" y="32" font-size="21" font-weight="700" fill="#804810">Record the outcome</text>
+    <rect x="12" y="45" width="558" height="133" rx="9" fill="white" fill-opacity=".82"/>
+    <path d="M78 111H548" stroke="#ffebca" stroke-width="2"/>
+    <path d="M45 96V124" stroke="#44617b" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(0 78)">
+      <circle cx="45" r="19" fill="#804810"/>
+      <text x="45" y="6" text-anchor="middle" font-weight="700" fill="white">S6</text>
+      <text x="78" y="-4" font-size="18" font-weight="700">Handle plan delivery</text>
+      <text x="78" y="18">Trace the plan. The current runner skips submission.</text>
+    </g>
+    <g transform="translate(0 144)">
+      <circle cx="45" r="19" fill="#804810"/>
+      <text x="45" y="6" text-anchor="middle" font-weight="700" fill="white">S7</text>
+      <text x="78" y="-4" font-size="18" font-weight="700">Finish the tick</text>
+      <text x="78" y="18">Wait for the remaining interval or continue if overdue.</text>
+    </g>
+  </g>
+  <text x="371" y="930" text-anchor="middle" fill="#44617b">One tick typically takes about five minutes.</text>
+</svg>
