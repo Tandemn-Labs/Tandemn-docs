@@ -1,8 +1,8 @@
 ---
-title: Tandemn System
+title: Overall Architecture
 description: How Tandemn coordinates fleet planning and deployment across Kubernetes clusters.
 sidebar:
-  label: System Overview
+  label: Overall Architecture
   order: 0
 ---
 

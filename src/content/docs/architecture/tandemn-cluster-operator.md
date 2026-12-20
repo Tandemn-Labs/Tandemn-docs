@@ -1,5 +1,5 @@
 ---
-title: Per-Cluster Operator
+title: Tandemn Cluster Operator
 description: How a Tandemn Kubernetes operator turns local rank specifications into serving resources.
 sidebar:
   order: 4
