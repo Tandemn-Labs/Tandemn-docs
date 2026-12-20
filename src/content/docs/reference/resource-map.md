@@ -1,5 +1,7 @@
 ---
 title: Resource Map
+sidebar:
+  order: 1
 ---
 
 ```protobuf
@@ -65,7 +67,7 @@ enum PurchaseModel {
 message HourlyPrice {
   string currency_code = 1;
 
-  // Exact decimal cost for one node-hour, e.g. "12.50". An absent price message
+  // Exact decimal cost for one node-hour. An absent price message
   // means unknown; zero cost must be stated explicitly.
   string decimal_amount = 2;
 }
@@ -218,8 +220,8 @@ message RankState {
   string rank_id = 1;
   RuntimeConfig runtime = 2;
 
-  // One entry per accelerator-bearing pod in ONE complete chain. For example,
-  // TP=4 is [4]; TP=4, PP=3 is [4, 4, 4]. These are not replica counts.
+  // One entry per accelerator-bearing pod in one complete chain.
+  // Pod requirements describe the chain footprint, independent of replica count.
   repeated PodRequirement pod_requirements = 3;
 
   optional uint32 min_chains = 4;

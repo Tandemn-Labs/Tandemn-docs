@@ -12,7 +12,7 @@ The Kubernetes reference deployment consists of two packages, distributed as Hel
 - **Central control plane:** includes Koi, a resource map service that aggregates cluster reports, and a PostgreSQL database used by the control-plane services.
 - **Per-cluster operator:** applies deployment plans and reports available resources and job status from each worker cluster.
 
-The control plane runs in a designated central Kubernetes cluster. Worker clusters run the inference workloads. See the [architecture diagram](/architecture/tandemn-architecture/) for the component layout.
+The control plane runs in a designated central Kubernetes cluster. Worker clusters run the inference workloads. See the [architecture diagram](/architecture/tandemn-system/overview/) for the component layout.
 
 ### What are the deployment prerequisites?
 
@@ -41,7 +41,7 @@ Each deployment requires a compatible combination of hardware, model, inference 
 
 **Koi** reads job requirements, resource availability, and performance metrics to produce a deployment plan.
 
-**The execution system** applies the plan. In the [Kubernetes architecture](/architecture/tandemn-architecture/), a Tandemn operator in each worker cluster translates the cluster-specific plan into resources for the installed serving frameworks. Those frameworks manage the model deployments and report their state through the operator.
+**The execution system** applies the plan. In the [Kubernetes architecture](/architecture/tandemn-system/overview/), a Tandemn operator in each worker cluster translates the cluster-specific plan into resources for the installed serving frameworks. Those frameworks manage the model deployments and report their state through the operator.
 
 Planning and execution operate as a continuous feedback loop: observe cluster state, generate a plan, reconcile the deployment, and incorporate observed results into the next planning cycle.
 
@@ -80,8 +80,9 @@ In the Kubernetes reference architecture:
 1. A job and its requirements are submitted through the Jobs API.
 2. Cluster operators report resource capacity and the status of managed workloads.
 3. Koi reads the jobs, the combined resource map, and serving metrics to produce a `GlobalPlan`.
-4. Each cluster operator reconciles its `ClusterPlan` into resources managed by the installed serving framework.
-5. Deployment state and performance feed into subsequent planning cycles.
+4. The control plane distributes each `ClusterPlan` to its target cluster.
+5. The Tandemn operator in that cluster reconciles its assigned ranks into resources managed by the local serving framework.
+6. Deployment state and performance feed into subsequent planning cycles.
 
 A plan defines the desired deployment state. The operator and serving framework reconcile that state into running workloads; plan generation and deployment execution are separate stages.
 
@@ -107,7 +108,7 @@ The reference deployment assumes metrics from all clusters are already available
 
 ## Additional documentation
 
-See [Tandemn Architecture](/architecture/tandemn-architecture/) for the deployment layout and [Tandemn Planner (Koi)](/architecture/koi/) for planning inputs and outputs. For installation procedures, consult the setup instructions for the component and version being deployed.
+See [Tandemn Architecture](/architecture/tandemn-system/overview/) for the deployment layout and [Tandemn Planner (Koi)](/architecture/koi/) for planning inputs and outputs. For installation procedures, consult the setup instructions for the component and version being deployed.
 
 ## About Tandemn
 
@@ -115,4 +116,4 @@ See [Tandemn Architecture](/architecture/tandemn-architecture/) for the deployme
 
 Tandemn is a planning and execution system for inference workloads. It uses job requirements, available compute capacity, and observed performance to determine workload configurations and placements.
 
-For example, an interactive model endpoint may have a latency target, while a batch job has a completion deadline. Tandemn accounts for both requirements when allocating shared accelerator capacity.
+Tandemn accounts for online latency targets and batch completion deadlines when allocating shared accelerator capacity.

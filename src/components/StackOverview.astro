@@ -1,0 +1,114 @@
+---
+const clusters = [
+  { name: 'AWS', cloud: '175 480 34 30', framework: '223 486 108 43', engine: '279 676 53 22', label: 'NVIDIA Dynamo and vLLM' },
+  { name: 'Google Cloud', cloud: '557 473 39 34', framework: '357 604 108 44', engine: '279 676 53 22', label: 'llm-d and vLLM' },
+  { name: 'On premises', cloud: '631 476 45 37', framework: '357 486 108 44', engine: '410 676 55 23', label: 'ByteDance AIBrix and SGLang' },
+];
+---
+<svg viewBox="0 0 760 866" role="img" aria-labelledby="stack-title stack-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="stack-title">Where Tandemn fits in an inference fleet</title>
+  <desc id="stack-desc">The platform team provides workload goals. Koi uses cluster reports and serving metrics to plan across the fleet. The control plane distributes a separate ClusterPlan to each Kubernetes cluster. Each local Tandemn operator reconciles its assigned ranks through the serving framework and reports cluster state back. The diagram shows NVIDIA Dynamo with vLLM on AWS, llm-d with vLLM on Google Cloud and ByteDance AIBrix with SGLang on premises.</desc>
+  <defs>
+    <!-- Logo viewports use the original stack artwork at 700 units wide. -->
+    <image id="stack-art" href="/diagrams/tandemn-stack-overview.jpg" width="700" height="844.44" />
+    <marker id="flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="var(--line)" />
+    </marker>
+  </defs>
+
+  <g stroke="var(--line)" stroke-width="2" fill="none" marker-end="url(#flow)">
+    <path d="M156 88V126H416V142" />
+    <path d="M597 88V116H484V142" />
+    <path d="M158 808V840H735V60H708" />
+  </g>
+  <path d="M382 808V840M606 808V840" stroke="var(--line)" stroke-width="2" />
+  <g class="label">
+    <text transform="translate(727 241) rotate(-90)">Serving telemetry</text>
+  </g>
+
+  <rect class="external" x="58" y="10" width="270" height="78" rx="11" />
+  <rect class="external" x="354" y="10" width="352" height="78" rx="11" />
+  <text class="heading" x="193" y="40">Platform team</text>
+  <text x="193" y="65">Model, demand and service goals</text>
+  <text class="heading" x="530" y="40">Existing monitoring</text>
+  <text x="530" y="65">Engine and GPU metrics in Prometheus</text>
+  <text class="label" x="230" y="116">Job intent</text>
+
+  <rect x="58" y="144" width="648" height="218" rx="14" fill="var(--central)" />
+  <text class="heading" x="382" y="175">Tandemn control plane · Fleet-wide planning</text>
+  <rect x="74" y="192" width="240" height="94" rx="10" fill="var(--inner)" />
+  <text class="heading" x="194" y="221">Resource map</text>
+  <text x="194" y="246">Combine capacity and</text>
+  <text x="194" y="267">job status across clusters</text>
+  <path d="M314 239H350" stroke="var(--line)" stroke-width="2" marker-end="url(#flow)" />
+  <rect x="352" y="192" width="338" height="94" rx="10" fill="var(--inner)" />
+  <text class="heading" x="521" y="221">Koi planner</text>
+  <text x="521" y="246">Choose where each job runs</text>
+  <text x="521" y="267">and how to configure it</text>
+
+  <path d="M521 286V303" stroke="var(--line)" stroke-width="2" marker-end="url(#flow)" />
+  <rect x="74" y="305" width="616" height="43" rx="9" fill="var(--inner)" />
+  <text x="382" y="332" class="heading">GlobalPlan · Distribute one ClusterPlan per cluster</text>
+
+  {clusters.map(({ name, cloud, framework, engine, label }, i) => (
+    <g transform={`translate(${58 + i * 224} 436)`}>
+      <title>{name} · {label}</title>
+      <g fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#flow)">
+        <path d="M36 -74V-2" stroke-dasharray="6 5" />
+        <path d="M164 0V-72" stroke-dasharray="6 5" />
+      </g>
+      <text x="76" y="-43" class="label">Plan</text>
+      <text x="121" y="-18" class="label">State</text>
+      <rect class="external" width="200" height="372" rx="13" />
+      <text class="heading" x="100" y="30">Cluster {['A', 'B', 'C'][i]}</text>
+      <rect x="9" y="45" width="182" height="74" rx="9" fill="var(--operator)" />
+      <text x="100" y="73" class="heading">Tandemn operator</text>
+      <text x="100" y="99">Apply ClusterPlan {['A', 'B', 'C'][i]}</text>
+      <path d="M100 119V140" stroke="var(--line)" stroke-width="2" marker-end="url(#flow)" />
+      <g transform="translate(0 67)">
+        <text x="100" y="91" class="label">Serving framework</text>
+        <rect x="9" y="102" width="182" height="61" rx="8" fill="white" />
+        <svg x="35" y="106" width="130" height="53" viewBox={framework} overflow="hidden" preserveAspectRatio="xMidYMid slice">
+          <use href="#stack-art" />
+        </svg>
+        <text x="100" y="187" class="label">Inference engine</text>
+        <rect x="9" y="197" width="182" height="38" rx="8" fill="#efffc0" />
+        <svg x="60" y="199" width="80" height="34" viewBox={engine} overflow="hidden" preserveAspectRatio="xMidYMid slice">
+          <use href="#stack-art" />
+        </svg>
+      </g>
+      <rect x="9" y="307" width="182" height="56" rx="8" fill="#f4f5fa" />
+      <svg x="72" y="310" width="56" height="50" viewBox={cloud} overflow="hidden" preserveAspectRatio="xMidYMid slice">
+        <use href="#stack-art" />
+      </svg>
+    </g>
+  ))}
+</svg>
+
+<style>
+  svg[role="img"] {
+    --central: #daeafa;
+    --operator: #d9f3eb;
+    --external: #f5f6fa;
+    --inner: #ffffffcc;
+    --border: #b5c5d6;
+    --line: #44617b;
+    display: block;
+    width: 100%;
+    font: 16px system-ui, sans-serif;
+    fill: #17283f;
+    text-anchor: middle;
+  }
+  :global([data-theme="dark"]) svg[role="img"] {
+    --central: #213f5c;
+    --operator: #18443f;
+    --external: #202934;
+    --inner: #14283e;
+    --border: #50617a;
+    --line: #abc4df;
+    fill: #edf4ff;
+  }
+  .external { fill: var(--external); stroke: var(--border); }
+  .heading { font-size: 18px; font-weight: 700; }
+  .label { fill: var(--line); font-weight: 600; }
+</style>

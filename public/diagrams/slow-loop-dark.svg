@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" font-family="system-ui,sans-serif" font-size="18" fill="#edf4ff" text-anchor="middle">
+  <title>S3 · Where rank evidence goes</title>
+  <desc>TickRunner coordinates three updates. DRO stores outcome errors, ConfidenceService updates graph and registry metadata, and SlowLoop updates planning parameters.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#aec4da"/></marker>
+  </defs>
+  <rect x="8" y="6" width="684" height="76" rx="12" fill="#25496b" stroke="none" stroke-width="1.5"/>
+  <text x="350" y="38" font-size="20" font-weight="700" fill="white">TickRunner · S3</text>
+  <text x="350" y="64" font-size="18" font-weight="400" fill="white">Read the evidence rows that S2 saved for this tick.</text>
+  <text x="163" y="122" font-size="15" font-weight="700" fill="#aec4da">COMPONENT</text>
+  <text x="536" y="122" font-size="15" font-weight="700" fill="#aec4da">STATE UPDATED</text>
+  <rect x="8" y="140" width="310" height="78" rx="12" fill="#16423d" stroke="none" stroke-width="1.5"/>
+  <text x="163" y="173" font-size="20" font-weight="700" fill="#edf4ff">DRO</text>
+  <text x="163" y="199" font-size="18" font-weight="400" fill="#edf4ff">Check saved decision bands</text>
+  <path d="M318 179H376" fill="none" stroke="#aec4da" stroke-width="2.3" marker-end="url(#arrow)"/>
+  <rect x="378" y="140" width="314" height="78" rx="12" fill="none" stroke="#647d94" stroke-width="1.5"/>
+  <text x="535" y="173" font-size="20" font-weight="700" fill="#edf4ff">Outcome history</text>
+  <text x="535" y="199" font-size="18" font-weight="400" fill="#edf4ff">Append comparable errors</text>
+  <rect x="8" y="236" width="310" height="78" rx="12" fill="#393456" stroke="none" stroke-width="1.5"/>
+  <text x="163" y="269" font-size="20" font-weight="700" fill="#edf4ff">ConfidenceService</text>
+  <text x="163" y="295" font-size="18" font-weight="400" fill="#edf4ff">Use quadrants and edge tests</text>
+  <path d="M318 275H376" fill="none" stroke="#aec4da" stroke-width="2.3" marker-end="url(#arrow)"/>
+  <rect x="378" y="236" width="314" height="78" rx="12" fill="none" stroke="#647d94" stroke-width="1.5"/>
+  <text x="535" y="269" font-size="20" font-weight="700" fill="#edf4ff">Registry and graph</text>
+  <text x="535" y="295" font-size="18" font-weight="400" fill="#edf4ff">Update confidence counts</text>
+  <rect x="8" y="332" width="310" height="78" rx="12" fill="#213f5c" stroke="none" stroke-width="1.5"/>
+  <text x="163" y="365" font-size="20" font-weight="700" fill="#edf4ff">SlowLoop</text>
+  <text x="163" y="391" font-size="18" font-weight="400" fill="#edf4ff">Combine feedback and targets</text>
+  <path d="M318 371H376" fill="none" stroke="#aec4da" stroke-width="2.3" marker-end="url(#arrow)"/>
+  <rect x="378" y="332" width="314" height="78" rx="12" fill="none" stroke="#647d94" stroke-width="1.5"/>
+  <text x="535" y="365" font-size="20" font-weight="700" fill="#edf4ff">SlowState</text>
+  <text x="535" y="391" font-size="18" font-weight="400" fill="#edf4ff">Refresh planning parameters</text>
+</svg>

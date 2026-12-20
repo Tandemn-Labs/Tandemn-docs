@@ -7,12 +7,32 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Tandemn',
-			favicon: '/favicon.png',
+			customCss: ['./src/theme.css'],
+			favicon: '/favicon.svg',
 			sidebar: [
 				{ label: 'Overview', slug: 'index' },
 				{
+					label: 'Developer Guide',
+					badge: 'Coming soon',
+					items: [{ autogenerate: { directory: 'developer-guide' } }],
+				},
+				{
 					label: 'Architecture',
-					items: [{ autogenerate: { directory: 'architecture' } }],
+					items: [
+						{
+							label: 'Tandemn System',
+							items: [{ autogenerate: { directory: 'architecture/tandemn-system' } }],
+						},
+						{
+							label: 'Tandemn Planner (Koi)',
+							items: [{ autogenerate: { directory: 'architecture/koi' } }],
+						},
+					],
+				},
+				{
+					label: 'Observability',
+					badge: 'Coming soon',
+					items: [{ autogenerate: { directory: 'observability' } }],
 				},
 				{
 					label: 'Reference',

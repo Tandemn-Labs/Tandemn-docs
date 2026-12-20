@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 404" font-family="system-ui,sans-serif" font-size="18" fill="#192e46" text-anchor="middle">
+  <title>S2 · From mechanism bundles to rank evidence</title>
+  <desc>CUSUM verdicts feed the quadrant classifier. ICP evaluates edges separately using past evidence. S2 stores both in one rank record.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526b84"/></marker>
+  </defs>
+  <rect x="8" y="6" width="200" height="74" rx="12" fill="#d9f3eb" stroke="none" stroke-width="1.5"/>
+  <text x="108" y="37" font-size="20" font-weight="700" fill="#192e46">V bundle</text>
+  <text x="108" y="63" font-size="18" font-weight="400" fill="#192e46">Internal signals</text>
+  <rect x="222" y="6" width="200" height="74" rx="12" fill="#e4e5fc" stroke="none" stroke-width="1.5"/>
+  <text x="322" y="37" font-size="20" font-weight="700" fill="#192e46">Y bundle</text>
+  <text x="322" y="63" font-size="18" font-weight="400" fill="#192e46">Outcomes</text>
+  <rect x="452" y="6" width="240" height="74" rx="12" fill="none" stroke="#91a6ba" stroke-width="1.5"/>
+  <text x="572" y="37" font-size="20" font-weight="700" fill="#192e46">Prior evidence</text>
+  <text x="572" y="63" font-size="18" font-weight="400" fill="#192e46">Earlier ticks only</text>
+  <path d="M108 80V110" fill="none" stroke="#526b84" stroke-width="2.3" marker-end="url(#arrow)"/>
+  <path d="M322 80V110" fill="none" stroke="#526b84" stroke-width="2.3" marker-end="url(#arrow)"/>
+  <path d="M572 80V110" fill="none" stroke="#526b84" stroke-width="2.3" marker-end="url(#arrow)"/>
+  <rect x="8" y="112" width="414" height="72" rx="12" fill="#193753" stroke="none" stroke-width="1.5"/>
+  <text x="215" y="142" font-size="20" font-weight="700" fill="white">CUSUM</text>
+  <text x="215" y="168" font-size="18" font-weight="400" fill="white">One verdict per observable bundle</text>
+  <rect x="452" y="112" width="240" height="72" rx="12" fill="none" stroke="#91a6ba" stroke-width="1.5"/>
+  <text x="572" y="142" font-size="20" font-weight="700" fill="#192e46">ICP</text>
+  <text x="572" y="168" font-size="18" font-weight="400" fill="#192e46">One test per edge</text>
+  <path d="M215 184V214" fill="none" stroke="#526b84" stroke-width="2.3" marker-end="url(#arrow)"/>
+  <rect x="8" y="216" width="414" height="72" rx="12" fill="#daeafa" stroke="none" stroke-width="1.5"/>
+  <text x="215" y="246" font-size="20" font-weight="700" fill="#192e46">Quadrant classifier</text>
+  <text x="215" y="272" font-size="18" font-weight="400" fill="#192e46">Assign Q when inputs are complete</text>
+  <path d="M215 288V324" fill="none" stroke="#526b84" stroke-width="2.3" marker-end="url(#arrow)"/>
+  <path d="M572 184V324" fill="none" stroke="#526b84" stroke-width="2.3" marker-end="url(#arrow)"/>
+  <rect x="8" y="326" width="684" height="72" rx="12" fill="#193753" stroke="none" stroke-width="1.5"/>
+  <text x="350" y="356" font-size="20" font-weight="700" fill="white">EvidenceRow · One per rank with samples</text>
+  <text x="350" y="382" font-size="18" font-weight="400" fill="white">S3 reads bundle verdicts, mechanism labels and edge results.</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" font-family="system-ui,sans-serif" text-anchor="middle" font-size="16" fill="#edf4ff">
+  <title>Queueing under bursty traffic</title>
+  <desc>Arrival rate, burst size and the sequence limit influence queue depth. Queue depth affects time to first token and the margin against its target.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#abc4df"/></marker>
+  </defs>
+  <g font-weight="700" font-size="18">
+    <text x="114" y="26">X · Inputs</text>
+    <text x="360" y="26">V · Mediator</text>
+    <text x="606" y="26">Y · Outcomes</text>
+  </g>
+  <g stroke="#abc4df" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M218 74H239Q246 74 246 81V122Q246 129 253 129H268"/>
+    <path d="M218 149H268"/>
+    <path d="M218 224H239Q246 224 246 217V176Q246 169 253 169H268"/>
+    <path d="M450 137H468Q476 137 476 129V112Q476 104 484 104H500"/>
+    <path d="M450 161H468Q476 161 476 169V186Q476 194 484 194H500"/>
+  </g>
+  <g fill="#213f5c">
+    <rect x="10" y="47" width="208" height="54" rx="10"/>
+    <rect x="10" y="122" width="208" height="54" rx="10"/>
+    <rect x="10" y="197" width="208" height="54" rx="10"/>
+  </g>
+  <rect x="270" y="109" width="180" height="80" rx="10" fill="#18443f"/>
+  <g fill="#393456">
+    <rect x="502" y="72" width="208" height="64" rx="10"/>
+    <rect x="502" y="162" width="208" height="64" rx="10"/>
+  </g>
+  <text x="114" y="80">Request arrival rate</text>
+  <text x="114" y="155">Peak-to-mean ratio</text>
+  <text x="114" y="230">Sequence limit</text>
+  <text x="360" y="143" font-weight="700">Queue depth</text>
+  <text x="360" y="166">depth_req_q</text>
+  <text x="606" y="98">Time to first token</text>
+  <text x="606" y="120">99th percentile</text>
+  <text x="606" y="188">Margin against</text>
+  <text x="606" y="210">the latency target</text>
+</svg>
