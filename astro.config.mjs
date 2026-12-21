@@ -11,6 +11,9 @@ export default defineConfig({
 		'/architecture/tandemn-system/plan-delivery': '/architecture/tandemn-control-plane/plan-delivery/',
 		'/architecture/tandemn-system/cluster-operator': '/architecture/tandemn-cluster-operator/',
 		'/reference/job': '/reference/job-intent/',
+		'/quickstart': '/developer-guide/quickstart/control-plane/',
+		'/developer-guide/getting-started': '/developer-guide/quickstart/control-plane/',
+		'/developer-guide/quickstart': '/developer-guide/quickstart/control-plane/',
 	},
 	integrations: [
 		starlight({
@@ -20,12 +23,20 @@ export default defineConfig({
 			sidebar: [
 				{ label: 'Overview', slug: 'index' },
 				{ label: 'Pre-requisites', link: '/prerequisites/' },
-				{ label: 'Quickstart', link: '/quickstart/' },
 				{ label: 'Scope and Ownership', link: '/scope-and-ownership/' },
 				{
 					label: 'Developer Guide',
 					badge: 'Coming soon',
-					items: [{ autogenerate: { directory: 'developer-guide' } }],
+					items: [
+						{
+							label: 'Quickstart',
+							items: [
+								{ slug: 'developer-guide/quickstart/control-plane' },
+								{ slug: 'developer-guide/quickstart/cluster-operator' },
+							],
+						},
+						{ slug: 'developer-guide/code-examples' },
+					],
 				},
 				{
 					label: 'Architecture',
@@ -41,7 +52,7 @@ export default defineConfig({
 								},
 								{ label: 'Resource Map Service', link: '/architecture/tandemn-control-plane/resource-map/' },
 								{ label: 'PostgreSQL Database', link: '/architecture/tandemn-control-plane/postgres/' },
-								{ label: 'Federation Layer', link: '/architecture/tandemn-control-plane/federation/' },
+								{ slug: 'architecture/tandemn-control-plane/federation' },
 								{ label: 'Plan Delivery', link: '/architecture/tandemn-control-plane/plan-delivery/' },
 							],
 						},

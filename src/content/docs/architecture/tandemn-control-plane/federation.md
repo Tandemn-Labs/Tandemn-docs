@@ -1,3 +1,3 @@
 ---
-title: Federation Layer
+title: Federated Metrics
 ---
