@@ -1,37 +1,43 @@
 ---
 title: Overview
-description: Get started with Tandemn
+description: How Tandemn plans and coordinates LLM inference deployments across Kubernetes clusters.
 template: doc
 ---
 
-Tandemn is a global planner for LLM inference fleets. It computes deployment plans for online and batch jobs across clusters, clouds, regions, and accelerator types. Koi, the planner, uses job intent, available resources, and observed serving metrics to evaluate deployment configurations and placements against capacity, latency, deadline, and reconfiguration constraints. The research found that feasible configurations for one profiled 70B model on the same accelerator family varied by [4.4× in throughput and 7.5× in cost per token](https://arxiv.org/pdf/2610.24355), illustrating why static profiles may not be sufficient for fleet-wide planning.
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import StackOverview from "../../components/StackOverview.astro";
 
-These docs describe Koi and Tandemn's control-plane architecture. Koi uses job intent, fleet resource state, and serving telemetry to produce deployment plans. The control plane coordinates global resource state and plan application by per-cluster operators. See [Tandemn Architecture](/architecture/tandemn-architecture/) and [Tandemn Planner (Koi)](/architecture/koi/) for details.
+Tandemn helps teams decide **where to run each LLM inference workload and how to configure it** across Kubernetes clusters, cloud providers and GPU types. It plans online and batch workloads together, balancing latency targets and deadlines against available capacity, operating cost and the disruption of moving running jobs.
 
-## How the pieces fit together
+<CardGrid>
+  <LinkCard title="Tandemn System" href="/architecture/tandemn-system/overview/" description="Follow a plan from the control plane to each cluster." />
+  <LinkCard title="Koi planner" href="/architecture/koi/" description="See how Koi chooses where to run a workload." />
+</CardGrid>
 
-A team describes a job's model, workload, and serving objective, such as latency targets for online inference or a deadline for batch work. Koi combines those jobs with a global view of cluster resources and deployment telemetry, then proposes a plan for the fleet. In the reference architecture, per-cluster operators apply that plan through the existing serving and orchestration stack. Observed behavior feeds back into Koi to inform later decisions.
+## Where Tandemn fits
 
-![High-level Tandemn architecture](/diagrams/tandemn-stack-overview.jpg)
-*Conceptual view of Tandemn's planning layer between job submission and the existing cluster and serving infrastructure.*
+Tandemn adds a planning layer above your existing inference stack. Your gateway routes requests, your serving engines run the models, and Kubernetes schedules the pods.
 
-## How Koi plans
+<StackOverview />
 
-Koi plans across jobs rather than optimizing each deployment in isolation. A language model can propose candidate deployments, but deterministic components predict and score their behavior, check capacity and serving constraints, and choose among feasible plans. After deployment, Koi compares observed telemetry with its predictions and updates its causal evidence, so later plans can use what the fleet has learned.
+The dashed arrows show how the reference design delivers plans to clusters. The current Koi runner validates plans without submitting them. The operator supports NVIDIA Dynamo with vLLM. The other stacks show where additional framework adapters would fit.
 
-This loop is intended to balance useful capacity and job objectives while accounting for constraints such as hardware availability, latency risk, batch deadlines, and the cost of changing active deployments. See [Koi: Self-Calibrating Planner for LLM Inference Fleets](https://www.tandemn.com/blog/koi) for the research design and details.
+## Tandemn Planner (Koi)
 
-## Core concepts
+Koi combines workload requirements, available resources and serving metrics into a fleet-wide plan. It selects placements and serving configurations, then compares observed performance with its predictions to guide future decisions.
 
-| Concept | Meaning | Read more |
-|---|---|---|
-| **Job intent** | A model, workload description, and objective, such as online latency targets or a batch deadline. | [Job reference](/reference/job/) |
-| **Planning tick** | One cycle in which Koi observes the fleet and produces a plan. | [Koi planner](/architecture/koi/) |
-| **Resource map** | A view of available cluster capacity and the status of deployed jobs. | [Resource map reference](/reference/resource-map/) |
-| **Plan** | Koi's proposed deployment decisions across jobs and clusters. | [Plan reference](/reference/plan/) |
+## Tandemn System
 
-## Where to go next
+Tandemn System connects the central control plane to an operator in each worker cluster. The control plane combines cluster reports into a global resource map for Koi and coordinates plan delivery. Each operator translates its cluster’s share of the plan into resources managed by the local serving framework.
 
-- For the **control plane and per-cluster operator**, see [Tandemn Architecture](/architecture/tandemn-architecture/).
-- For **Koi's planning loop and evidence model**, see [Tandemn Planner (Koi)](/architecture/koi/).
-- For the **inputs and outputs**, see the [Job](/reference/job/), [Resource Map](/reference/resource-map/), and [Plan](/reference/plan/) references.
+## Explore the docs
+
+| To learn about | Start here |
+| --- | --- |
+| Developer Guide (coming soon) | [Quickstart](/developer-guide/quickstart/control-plane/) · [Code examples](/developer-guide/code-examples/) |
+| How the control plane and cluster operators work together | [Tandemn System](/architecture/tandemn-system/overview/) |
+| How Koi makes a placement decision | [Planner overview](/architecture/koi/) · [Planning loop](/architecture/koi/loop/) · [Plan selection](/architecture/koi/planning/) |
+| How Koi learns from running workloads | [Mechanisms and evidence](/architecture/koi/mechanisms/) · [CUSUM](/architecture/koi/cusum/) · [Slow state](/architecture/koi/slowloop/) |
+| What goes into a plan and what comes out | [Job](/reference/job/) · [Resource map](/reference/resource-map/) · [Plan](/reference/plan/) |
+| Observability (coming soon) | [Metrics](/observability/metrics/) · [Logs](/observability/logs/) |
+| Deployment requirements and integrations | [FAQ](/others/faq/) |
