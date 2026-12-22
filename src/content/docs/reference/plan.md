@@ -1,36 +1,67 @@
 ---
 title: Plan
-description: How a Koi plan represents job actions, proposed rank placements and prediction metadata.
+description: The ClusterPlan resource and desired rank configuration for one cluster.
 sidebar:
   order: 2
 ---
 
-A `Plan` records the fleet decision for one tick. It contains the tick number and a list of actions. Each [job](/reference/job/) in the snapshot must have exactly one action, including jobs that stay where they are.
+A [`ClusterPlan`](https://github.com/Tandemn-Labs/cluster-operator/blob/3646da3d12d15805eebcd5335e13631c3b6e4d84/config/crd/bases/planner.tandemn.com_clusterplans.yaml) describes the **complete set of ranks a cluster should run**. The operator matches ranks by `job-id` and `rank-id`. Omitting a previously listed rank requests its removal.
 
-## Job actions
+## Example plan
 
-| Action | Applies to | Meaning |
+```json
+{
+  "apiVersion": "planner.tandemn.com/v1alpha1",
+  "kind": "ClusterPlan",
+  "metadata": { "name": "east" },
+  "spec": {
+    "plan-id": 42,
+    "cluster-id": "east",
+    "ranks": [
+      {
+        "type": "online",
+        "job-id": "chat",
+        "rank-id": "r0",
+        "pool-id": "default",
+        "node-type-id": "h100-8",
+        "model": "Qwen/Qwen3-32B",
+        "min-chains": 1,
+        "max-chains": 2,
+        "parallelism": { "tp": 4, "pp": 1, "same-node": true },
+        "executors": {
+          "engine": "vllm",
+          "engine-version": "0.33.0",
+          "framework": "nvidia-dynamo",
+          "engine-args": { "max-model-len": "32000" }
+        }
+      }
+    ]
+  }
+}
+```
+
+## Plan schema
+
+| Field | Type | Meaning |
 | --- | --- | --- |
-| `PLACE` | Waiting job | Start on a proposed set of ranks. |
-| `DEFER` | Waiting job | Leave the job in the queue. |
-| `KEEP` | Active job | Preserve the current placement. |
-| `SWAP` | Active job | Change the placement or serving configuration. |
-| `TERMINATE` | Either state | Request that the job stop. |
+| `metadata.name` | String | Stable name of the cluster-scoped resource across revisions |
+| `spec.plan-id` | Nonnegative integer | Plan revision |
+| `spec.cluster-id` | String | Destination cluster in the [Resource Map](/reference/resource-map/) |
+| `spec.ranks` | Array | All desired ranks, including unchanged ones. An empty array requests removal of all ranks managed by this plan. |
 
-Only `SWAP` consumes the swap budget. New placements still count against available capacity.
+## Rank schema
 
-## What a placement contains
+Each entry in `spec.ranks` has the following [fields](https://github.com/Tandemn-Labs/cluster-operator/blob/3646da3d12d15805eebcd5335e13631c3b6e4d84/api/v1alpha1/clusterplan_types.go#L47-L125). All are required unless marked optional.
 
-`PLACE` and `SWAP` require a **ladder**, Koi’s term for the list of rank configurations serving a job. Each rank separates three kinds of information.
-
-| Rank field | Source and purpose |
-| --- | --- |
-| `placement` | The proposed cluster, pool, node type, parallelism, chain limits, routing and engine settings. |
-| `planning` | The selected mechanism, predicted signals and outcomes, and how Koi produced the estimates. These annotations support later comparisons. |
-| `resource_state` | The state observed through the Resource Map. A proposed rank cannot supply this field. |
-
-## From proposal to deployment
-
-S4 [scores the alternatives](/architecture/koi/planning/) and S5 checks the selected plan against the snapshot. The fallback keeps all active jobs and defers all queued jobs.
-
-A plan in the trace establishes what Koi proposed. The current [S6 delivery step](/architecture/koi/loop/#s6--handle-plan-delivery) returns no submission receipt. Use the Resource Map to determine what actually ran.
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `type` | String | `online` or `batch` |
+| `job-id`, `rank-id` | String | Together identify the rank |
+| `pool-id`, `node-type-id` | String | Capacity pool and node type within the cluster |
+| `model` | String | Model identifier |
+| `min-chains`, `max-chains` | Nonnegative integers | Replica bounds. Batch workloads use equal bounds. |
+| `parallelism.tp`, `parallelism.pp` | Positive integers | Tensor and pipeline parallelism per chain |
+| `parallelism.same-node` | Boolean | Whether the entire chain must fit on one node. False requires `pp` greater than 1. |
+| `executors.engine`, `executors.engine-version` | String | Inference engine and version |
+| `executors.framework` | Optional string | Serving framework |
+| `executors.engine-args` | Optional string map | Long flag names without leading dashes. An empty value represents a bare flag. |

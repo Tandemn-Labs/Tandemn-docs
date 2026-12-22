@@ -36,6 +36,7 @@ export default defineConfig({
 							],
 						},
 						{ slug: 'developer-guide/code-examples' },
+						{ slug: 'reference/batched-inference' },
 					],
 				},
 				{
@@ -67,8 +68,13 @@ export default defineConfig({
 					items: [{ autogenerate: { directory: 'observability' } }],
 				},
 				{
-					label: 'Reference',
-					items: [{ autogenerate: { directory: 'reference' } }],
+					label: 'API & Schema Reference',
+					items: [
+						{ slug: 'reference/job-intent' },
+						{ slug: 'reference/resource-map' },
+						{ slug: 'reference/telemetry' },
+						{ slug: 'reference/plan' },
+					],
 				},
 				{
 					label: 'Help',
