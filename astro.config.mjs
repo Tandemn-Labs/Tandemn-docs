@@ -19,6 +19,7 @@ export default defineConfig({
 		starlight({
 			title: 'Tandemn',
 			customCss: ['./src/theme.css'],
+			routeMiddleware: './src/routeData.ts',
 			favicon: '/favicon.svg',
 			sidebar: [
 				{ label: 'Overview', slug: 'index' },
