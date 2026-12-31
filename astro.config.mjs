@@ -24,7 +24,6 @@ export default defineConfig({
 			sidebar: [
 				{ label: 'Overview', slug: 'index' },
 				{ label: 'Pre-requisites', link: '/prerequisites/' },
-				{ label: 'Scope and Ownership', link: '/scope-and-ownership/' },
 				{
 					label: 'Developer Guide',
 					badge: 'Coming soon',
@@ -79,7 +78,15 @@ export default defineConfig({
 				},
 				{
 					label: 'Help',
-					items: [{ autogenerate: { directory: 'others' } }],
+					items: [
+						{ autogenerate: { directory: 'others' } },
+						{
+							label: 'Enterprise Support',
+							link: '/others/enterprise-support/',
+							badge: 'Coming soon',
+							attrs: { role: 'link', 'aria-disabled': 'true', style: 'pointer-events: none;' },
+						},
+					],
 				},
 			],
 		}),
