@@ -76,6 +76,7 @@ export default defineConfig({
 						{ slug: 'reference/plan' },
 					],
 				},
+				{ slug: 'release-notes' },
 				{
 					label: 'Help',
 					items: [
